@@ -1,49 +1,45 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
+import Link from "next/link";
 import { Project } from "@/types";
 import { projects, filters } from "@/data/portfolioData";
-import { Eyebrow, Button, Icon } from "./CommonUI";
+import { Eyebrow, Icon } from "./CommonUI";
 
-export function ProjectCard({ project, openProject }: { project: Project; openProject: (project: Project) => void }) {
+export const toSlug = (value: string) => value.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+export function ProjectCard({ project }: { project: Project }) {
   const mediaCount = project.images.length + (project.videos?.length ?? 0);
   return (
     <article className="project-card">
-      <button type="button" className="project-image-button" onClick={() => openProject(project)} aria-label={`Open ${project.title}`}>
+      <Link href={`/projects/${toSlug(project.category)}/${toSlug(project.title)}`} className="project-image-button" aria-label={`Open ${project.title}`}>
         <img src={project.images[0]} alt={project.title} />
         <span className="image-count">▧ {mediaCount} media</span>
-      </button>
+      </Link>
       <div className="project-card-body"><div><h3>{project.title}</h3><p>{project.category}</p></div>
-        <Button className="project-link" onClick={() => openProject(project)}>View Project <Icon name="arrow" size={14} /></Button>
+        <Link className="project-link" href={`/projects/${toSlug(project.category)}/${toSlug(project.title)}`}>View Project <Icon name="arrow" size={14} /></Link>
       </div>
     </article>
   );
 }
 
-export function Projects({ openProject }: { openProject: (project: Project) => void }) {
-  const [category, setCategory] = useState<string | null>(null);
-  const visible = category ? projects.filter((project) => project.category === category) : [];
+export function Projects() {
   return (
     <section id="work" className="section work-section">
       <div className="container">
         <div className="projects-head">
-          <div className="section-heading"><Eyebrow>Our Work</Eyebrow><h2>{category ?? "Explore Projects by Category"}</h2>
-            <p>{category ? `Browse our projects in ${category}.` : "Choose a category to explore its projects and project galleries."}</p></div>
-          {category && <Button className="filter active" onClick={() => setCategory(null)}>← All Categories</Button>}
+          <div className="section-heading"><Eyebrow>Our Projects</Eyebrow><h2>Explore Projects by Category</h2>
+            <p>Choose a category to explore its projects and project galleries.</p></div>
         </div>
-        {!category ? (
-          <div className="category-grid">
-            {filters.filter((item) => item !== "All Projects").map((item) => {
-              const count = projects.filter((project) => project.category === item).length;
-              const cover = projects.find((project) => project.category === item)?.images[0];
-              return <button type="button" className="category-card" key={item} onClick={() => setCategory(item)}>
-                {cover && <img src={cover} alt="" />}<span><strong>{item}</strong><small>{count} {count === 1 ? "project" : "projects"}</small></span>
-              </button>;
-            })}
-          </div>
-        ) : visible.length ? (
-          <div className="projects-grid">{visible.map((project) => <ProjectCard key={project.id} project={project} openProject={openProject} />)}</div>
-        ) : <p className="empty-category">Projects in this category will be added soon.</p>}
+        <div className="category-grid">
+          {filters.filter((item) => item !== "All Projects").map((item) => {
+            const count = projects.filter((project) => project.category === item).length;
+            const cover = projects.find((project) => project.category === item)?.images[0];
+            return <Link href={`/projects/${toSlug(item)}`} className="category-card" key={item}>
+              {cover && <img src={cover} alt="" />}<span><strong>{item}</strong><small>{count} {count === 1 ? "project" : "projects"}</small></span>
+            </Link>;
+          })}
+        </div>
       </div>
     </section>
   );
