@@ -7,7 +7,7 @@ import { Eyebrow, Button, Icon } from "./CommonUI";
 import { ProjectCard } from "./Projects";
 import { Lightbox } from "./Lightbox";
 
-export function ProjectDetail({ project, close, openProject }: { project: Project; close: () => void; openProject: (project: Project) => void }) {
+export function ProjectDetail({ project, close }: { project: Project; close: () => void }) {
   const [lightbox, setLightbox] = useState<number | null>(null);
   const media = useMemo(() => [
     ...project.images.map((src) => ({ type: "image" as const, src })),
@@ -34,7 +34,7 @@ export function ProjectDetail({ project, close, openProject }: { project: Projec
           <span>{item.type === "video" ? "▶ Play video" : "View image"}</span>
         </Button>)}</div>
       </div></section>
-      {related.length > 0 && <section className="section related-section"><div className="container"><div className="section-heading"><Eyebrow>More Work</Eyebrow><h2>Related Projects</h2></div><div className="projects-grid">{related.map((item) => <ProjectCard key={item.id} project={item} openProject={openProject} />)}</div></div></section>}
+      {related.length > 0 && <section className="section related-section"><div className="container"><div className="section-heading"><Eyebrow>More Work</Eyebrow><h2>Related Projects</h2></div><div className="projects-grid">{related.map((item) => <ProjectCard key={item.id} project={item} />)}</div></div></section>}
       <section className="project-cta"><div><h2>Have a similar project in mind?</h2><p>Share your brief and let’s explore the right creative and production solution.</p></div>
         <Button onClick={() => { close(); setTimeout(() => document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" }), 50); }}>Discuss a Similar Project <Icon name="arrow" size={17} /></Button>
       </section>
