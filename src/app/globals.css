@@ -398,3 +398,16 @@ blockquote cite span { color: var(--muted); font-weight: 400; }
 @media (hover: none) {
   .service-card:active .service-card-flipper { transform: rotateY(180deg); }
 }
+
+
+/* Responsive Google Maps embed in the contact section */
+.contact-map { min-width: 0; min-height: 365px; overflow: hidden; background: #e9edf2; }
+.contact-map iframe { display: block; width: 100%; height: 100%; min-height: 365px; border: 0; }
+@media (max-width: 1100px) {
+  .contact-map { grid-column: 1 / -1; min-height: 350px; }
+  .contact-map iframe { min-height: 350px; }
+}
+@media (max-width: 560px) {
+  .contact-map { min-height: 300px; }
+  .contact-map iframe { min-height: 300px; }
+}
