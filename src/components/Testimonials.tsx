@@ -9,17 +9,37 @@ type Testimonial = {
   company: string;
 };
 
-// Add verified client feedback here. The carousel automatically enables
-// navigation and timed rotation when at least two testimonials are available.
+// Illustrative drafts only. Replace with real, approved client feedback
+// and attribution before publishing them as genuine testimonials.
 const testimonials: Testimonial[] = [
   {
-    quote: "This is a placeholder for client feedback. Add a genuine client testimonial here.",
-    client: "Client feedback",
-    company: "CP INTERIOR",
+    quote: "The team understood our vision from the beginning and turned it into a polished, eye-catching space. The attention to detail made all the difference.",
+    client: "Illustrative sample",
+    company: "Replace with approved client attribution",
+  },
+  {
+    quote: "From the initial concept to the final installation, the process felt organised and professional. The finished setup made a strong impression.",
+    client: "Illustrative sample",
+    company: "Replace with approved client attribution",
+  },
+  {
+    quote: "We appreciated the creative thinking and practical execution. The design brought our brand presence to life while making excellent use of the space.",
+    client: "Illustrative sample",
+    company: "Replace with approved client attribution",
+  },
+  {
+    quote: "The fabrication and finishing were thoughtfully handled, and the final result reflected the quality we wanted for our project.",
+    client: "Illustrative sample",
+    company: "Replace with approved client attribution",
+  },
+  {
+    quote: "Communication, coordination and the final presentation all came together smoothly. The result gave our activation a professional and memorable look.",
+    client: "Illustrative sample",
+    company: "Replace with approved client attribution",
   },
 ];
 
-const AUTOPLAY_INTERVAL = 5000;
+const AUTOPLAY_INTERVAL = 4000;
 
 export function Testimonials() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -62,7 +82,7 @@ export function Testimonials() {
           <Eyebrow>Testimonials</Eyebrow>
           <h2>What Our Clients Say</h2>
           <p>
-            We value our clients and their trust in us. Here's what some of them have to say about working with CP Interior.
+            A few sample reflections on the creative, design and production experience. Replace these drafts with approved client reviews before publishing.
           </p>
         </div>
 
