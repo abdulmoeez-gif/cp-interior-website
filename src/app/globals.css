@@ -567,3 +567,68 @@ blockquote cite span { color: var(--muted); font-weight: 400; }
     will-change: auto;
   }
 }
+
+
+/* Animated company statistics */
+.stats-section {
+  position: relative;
+  overflow: hidden;
+  padding-block: 42px;
+  color: var(--white);
+  background: var(--navy);
+}
+.stats-section::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(110deg, rgba(55,62,145,.32), transparent 52%, rgba(237,48,56,.08));
+}
+.stats-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.stat-item {
+  position: relative;
+  display: flex;
+  min-height: 104px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 20px;
+  text-align: center;
+}
+.stat-item + .stat-item::before {
+  position: absolute;
+  top: 18%;
+  bottom: 18%;
+  left: 0;
+  width: 1px;
+  content: "";
+  background: rgba(255,255,255,.2);
+}
+.stat-number {
+  color: var(--white);
+  font-family: var(--serif);
+  font-size: clamp(38px, 4.2vw, 54px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+}
+.stat-label {
+  margin-top: 11px;
+  color: rgba(255,255,255,.78);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+@media (max-width: 700px) {
+  .stats-section { padding-block: 27px; }
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-item { min-height: 108px; }
+  .stat-item:nth-child(3)::before { display: none; }
+  .stat-item:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.16); }
+}
