@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Services } from "@/components/Services";
 import { Projects } from "@/components/Projects";
+import { Stats } from "@/components/Stats";
 import { About } from "@/components/About";
 import { Testimonials } from "@/components/Testimonials";
 import { Contact } from "@/components/Contact";
@@ -27,7 +28,7 @@ export default function Home() {
 
   return <>
     <Header />
-    <main><Hero /><Services /><Projects /><About /><Testimonials /><Contact /></main>
+    <main><Hero /><Services /><Projects /><Stats /><About /><Testimonials /><Contact /></main>
     <Footer /><FloatingWhatsApp /><ScrollToTop />
   </>;
 }
