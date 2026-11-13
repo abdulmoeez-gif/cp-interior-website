@@ -136,7 +136,7 @@ export const filters = [
 export const heroSlides: HeroSlide[] = [
   {
     type: "image",
-    src: photos.booth1,
+    src: "/assets/1.png",
     eyebrow: "Creative Production Interior",
     title: (
       <>
@@ -146,45 +146,6 @@ export const heroSlides: HeroSlide[] = [
       </>
     ),
     copy: "We design, build and deliver creative setups, custom furniture, mall activities, expo stalls, wood & iron works, CNC cutting, and sticker printing — all under one roof.",
-  },
-  {
-    type: "image",
-    src: photos.booth4,
-    eyebrow: "Exhibitions & Brand Experiences",
-    title: (
-      <>
-        Make Your Brand
-        <br />
-        Stand Out
-      </>
-    ),
-    copy: "Distinctive expo stalls and branded environments, shaped around your vision and built to make an impression.",
-  },
-  {
-    type: "video",
-    src: "https://videos.pexels.com/video-files/3195394/3195394-hd_1920_1080_25fps.mp4",
-    eyebrow: "Designed to Engage",
-    title: (
-      <>
-        Spaces That
-        <br />
-        Bring Ideas to Life
-      </>
-    ),
-    copy: "From mall activations to custom installations, we turn creative ideas into memorable experiences.",
-  },
-  {
-    type: "image",
-    src: photos.reception,
-    eyebrow: "Craftsmanship & Detail",
-    title: (
-      <>
-        Made Around
-        <br />
-        Your Vision
-      </>
-    ),
-    copy: "Custom furniture, precision CNC cutting and wood & iron works — thoughtfully produced from concept to completion.",
   },
 ];
 
