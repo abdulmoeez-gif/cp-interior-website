@@ -5,7 +5,7 @@ import { Eyebrow, Button } from "./CommonUI";
 
 export function Testimonials() {
   return (
-    <section className="section testimonial-section">
+    <section id="testimonials" className="section testimonial-section">
       <div className="container testimonial-grid">
         <div className="section-heading">
           <Eyebrow>Testimonials</Eyebrow>
