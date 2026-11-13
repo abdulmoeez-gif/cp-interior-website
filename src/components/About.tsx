@@ -5,8 +5,8 @@ import { photos, benefits } from "@/data/portfolioData";
 import { Eyebrow, LinkButton, Icon } from "./CommonUI";
 
 const leadershipMessage = {
-  heading: "A Message from Our Leadership",
-  message: "Our leadership message will appear here. Add the approved message in src/components/About.tsx when it is ready.",
+  heading: "Farooq E Azam",
+  message: "Chief Executive Officer, CP INTERIOR. Leading the company’s creative production, design and fabrication work.",
   portrait: "/assets/ceo-portrait.jpg",
 };
 
@@ -33,7 +33,7 @@ export function About() {
       </div>
       <div className="container leadership-message">
         <img src={leadershipMessage.portrait} alt="Portrait of company leadership" onError={(event) => { event.currentTarget.style.visibility = "hidden"; }} />
-        <div><Eyebrow>Leadership</Eyebrow><h2>{leadershipMessage.heading}</h2><p>{leadershipMessage.message}</p></div>
+        <div><Eyebrow>Chief Executive Officer</Eyebrow><h2>{leadershipMessage.heading}</h2><p>{leadershipMessage.message}</p></div>
       </div>
     </section>
   );
