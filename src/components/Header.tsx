@@ -4,11 +4,11 @@ import React, { useEffect, useState } from "react";
 import { Icon, Button, LinkButton, Logo } from "./CommonUI";
 
 const navigation = [
-  { label: "Home", href: "#home" },
-  { label: "Services", href: "#services" },
-  { label: "Projects", href: "#work" },
-  { label: "About Us", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/#home" },
+  { label: "Services", href: "/#services" },
+  { label: "Projects", href: "/#work" },
+  { label: "About Us", href: "/#about" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export function Header({ onNavigateHome }: { onNavigateHome?: () => void }) {
@@ -24,7 +24,7 @@ export function Header({ onNavigateHome }: { onNavigateHome?: () => void }) {
   return (
     <header className={`site-header${scrolled ? " site-header--scrolled" : ""}`}>
       <div className="container header-inner">
-        <a href="#home" className="logo-link" onClick={close}><Logo /></a>
+        <a href="/#home" className="logo-link" onClick={close}><Logo /></a>
         <nav className={open ? "nav nav--open" : "nav"} aria-label="Main navigation">
           {navigation.map((item, index) => <a key={item.href} className={index === 0 ? "active" : ""} href={item.href} onClick={close}>{item.label}</a>)}
         </nav>
