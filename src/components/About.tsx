@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { photos, benefits } from "@/data/portfolioData";
+import { benefits } from "@/data/portfolioData";
 import { Eyebrow, LinkButton, Icon } from "./CommonUI";
 
 const leadershipMessage = {
@@ -14,7 +14,7 @@ export function About() {
   return (
     <section id="about" className="section about-section">
       <div className="container about-grid">
-        <img className="about-image" src={photos.reception} alt="Modern custom reception and interior installation" />
+        <img className="about-image" src="/assets/1.png" alt="CP INTERIOR reception and office interior" />
         <div className="about-copy">
           <Eyebrow>About Us</Eyebrow>
           <h2>Creative Thinking.<br />Precise Execution.</h2>
