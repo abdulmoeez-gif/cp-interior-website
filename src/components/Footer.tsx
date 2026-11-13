@@ -20,17 +20,17 @@ export function Footer() {
         </div>
         <div className="footer-contact">
           <h4>Contact</h4>
-          <a href="tel:+923214312996">0321-4312996 / 0313-4312999</a>
+          <a href="tel:+923214312996">0321-4312996</a>
           <a href="mailto:cp.interior786@gmail.com">cp.interior786@gmail.com</a>
-          <p>Gulshan Haider Scheme KHS No. 160,<br />Phase No. 1, Harbanspura, Lahore.</p>
+          <p>M.A Liaqat Market,<br />Salamatpura, Lahore, Pakistan.</p>
         </div>
         <div>
-          <h4>Follow Us</h4><div className="socials"><span>f</span><span>ig</span><span>in</span></div>
+          <h4>WhatsApp</h4>
           <a className="whatsapp-link" href="https://wa.me/923214312996" target="_blank" rel="noreferrer">WhatsApp Us →</a>
         </div>
       </div>
       <div className="container footer-bottom">
-        <span>© 2025 Creative Production INTERIOR. All rights reserved.</span>
+        <span>© 2026 Creative Production INTERIOR. All rights reserved.</span>
         <span>Designed with passion, for your vision.</span>
       </div>
     </footer>
