@@ -15,43 +15,25 @@ import { ScrollToTop, FloatingWhatsApp } from "@/components/FloatingActions";
 
 export default function Home() {
   const [project, setProject] = useState<Project | null>(null);
-
-  const openProject = (item: Project) => {
-    setProject(item);
-  };
-
+  const openProject = (item: Project) => setProject(item);
   const closeProject = () => {
     setProject(null);
-    setTimeout(() => {
-      document.querySelector("#work")?.scrollIntoView({ behavior: "smooth" });
-    }, 20);
+    setTimeout(() => document.querySelector("#work")?.scrollIntoView({ behavior: "smooth" }), 20);
   };
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const elements = Array.from(
-      document.querySelectorAll<HTMLElement>(
-        ".section, .contact-section, .footer, .project-cta"
-      )
-    );
-
+    const elements = Array.from(document.querySelectorAll<HTMLElement>(".section, .contact-section, .footer, .project-cta"));
     elements.forEach((element) => element.classList.add("reveal"));
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("reveal--visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
-    );
-
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("reveal--visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
     elements.forEach((element) => observer.observe(element));
-
     return () => observer.disconnect();
   }, [project]);
 
@@ -59,11 +41,7 @@ export default function Home() {
     <>
       <Header onNavigateHome={() => setProject(null)} />
       {project ? (
-        <ProjectDetail
-          project={project}
-          close={closeProject}
-          openProject={openProject}
-        />
+        <ProjectDetail project={project} close={closeProject} openProject={openProject} />
       ) : (
         <main>
           <Hero />
