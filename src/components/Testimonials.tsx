@@ -87,7 +87,7 @@ export function Testimonials() {
         </div>
 
         <div className="testimonial-stage" aria-live="polite" aria-atomic="true">
-          <blockquote key={activeIndex} className="testimonial-card">
+          <blockquote key={activeIndex} className="testimonial-card testimonial-card--wipe">
             <b aria-hidden="true">“</b>
             <p>{testimonial.quote}</p>
             <cite>
