@@ -5,6 +5,7 @@ export type Project = {
   description: string;
   services: string[];
   images: string[];
+  videos?: string[];
 };
 
 export type ServiceItem = {
