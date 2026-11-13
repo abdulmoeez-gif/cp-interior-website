@@ -6,36 +6,54 @@ export function PageLoader() {
   const [isHidden, setIsHidden] = useState(false);
 
   useEffect(() => {
-    const hideLoader = () => setIsHidden(true);
+    let pageLoaded = document.readyState === "complete";
+    let minimumTimePassed = false;
 
-    if (document.readyState === "complete") {
-      requestAnimationFrame(hideLoader);
-      return;
-    }
+    const tryToHide = () => {
+      if (pageLoaded && minimumTimePassed) setIsHidden(true);
+    };
 
-    window.addEventListener("load", hideLoader, { once: true });
-    return () => window.removeEventListener("load", hideLoader);
+    const onLoad = () => {
+      pageLoaded = true;
+      tryToHide();
+    };
+
+    const timer = window.setTimeout(() => {
+      minimumTimePassed = true;
+      tryToHide();
+    }, 3600);
+
+    if (!pageLoaded) window.addEventListener("load", onLoad, { once: true });
+    else tryToHide();
+
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("load", onLoad);
+    };
   }, []);
 
   return (
     <div
-      className={`page-loader${isHidden ? " page-loader--hidden" : ""}`}
+      className={`page-loader-premium${isHidden ? " page-loader-premium--hidden" : ""}`}
       aria-hidden="true"
     >
-      <div className="page-loader-content">
+      <div className="loader-composition">
+        <span className="loader-accent" />
         <img
-          className="page-loader-logo"
+          className="loader-brand-mark"
           src="/assets/fav.png"
           alt=""
-          width="112"
-          height="112"
+          width="88"
+          height="88"
           fetchPriority="high"
         />
-        <div className="page-loader-progress" aria-hidden="true">
-          <span />
-        </div>
-        <p>CRAFTING YOUR VISION...</p>
+        <div className="loader-wordmark">CP INTERIOR</div>
+        <div className="loader-descriptor">CREATIVE PRODUCTION</div>
+        <div className="loader-track"><span /></div>
+        <p className="loader-caption">PREPARING YOUR EXPERIENCE</p>
       </div>
+      <span className="loader-corner loader-corner--left">CP / 01</span>
+      <span className="loader-corner loader-corner--right">LAHORE · PAKISTAN</span>
     </div>
   );
 }
