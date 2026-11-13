@@ -21,7 +21,7 @@ export function PageLoader() {
     const timer = window.setTimeout(() => {
       minimumTimePassed = true;
       tryToHide();
-    }, 3600);
+    }, 2500);
 
     if (!pageLoaded) window.addEventListener("load", onLoad, { once: true });
     else tryToHide();
