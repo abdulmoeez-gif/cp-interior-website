@@ -412,69 +412,128 @@ blockquote cite span { color: var(--muted); font-weight: 400; }
   .contact-map iframe { min-height: 300px; }
 }
 
-
-/* Branded initial page loader */
-.page-loader {
+/* Premium editorial CP INTERIOR loader */
+.page-loader-premium {
   position: fixed;
   z-index: 9999;
   inset: 0;
   display: grid;
   place-items: center;
-  background: #17284f;
+  overflow: hidden;
+  color: #17284f;
+  background: #f6f5f1;
   opacity: 1;
   visibility: visible;
-  transition: opacity .45s ease, visibility .45s ease;
+  transition: opacity .65s cubic-bezier(.22,.7,.2,1), visibility .65s;
 }
-.page-loader--hidden {
+.page-loader-premium::before,
+.page-loader-premium::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+}
+.page-loader-premium::before {
+  inset: 22px;
+  border: 1px solid rgba(23,40,79,.12);
+}
+.page-loader-premium::after {
+  width: min(68vw, 720px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(23,40,79,.045);
+  border-radius: 50%;
+  box-shadow: 0 0 0 54px rgba(23,40,79,.018), 0 0 0 108px rgba(23,40,79,.012);
+}
+.page-loader-premium--hidden {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
 }
-.page-loader-content {
+.loader-composition {
+  position: relative;
+  z-index: 1;
   display: flex;
-  width: min(260px, calc(100% - 48px));
+  width: min(330px, calc(100% - 64px));
   flex-direction: column;
   align-items: center;
+  animation: loader-composition-in .9s cubic-bezier(.2,.7,.2,1) both;
 }
-.page-loader-logo {
-  display: block;
-  width: 112px;
-  height: 112px;
-  margin-bottom: 30px;
+.loader-accent {
+  width: 30px;
+  height: 3px;
+  margin-bottom: 23px;
+  background: #ed3038;
+}
+.loader-brand-mark {
+  width: 76px;
+  height: 76px;
+  margin-bottom: 19px;
   object-fit: contain;
-  animation: loader-logo-in .7s ease both;
 }
-.page-loader-progress {
+.loader-wordmark {
+  color: #17284f;
+  font-family: var(--serif);
+  font-size: 37px;
+  font-weight: 600;
+  letter-spacing: .105em;
+  line-height: 1;
+}
+.loader-descriptor {
+  margin-top: 10px;
+  color: #7a7d85;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .31em;
+}
+.loader-track {
   position: relative;
   width: 100%;
-  height: 3px;
+  height: 2px;
+  margin-top: 43px;
   overflow: hidden;
-  background: rgba(255,255,255,.2);
+  background: rgba(23,40,79,.13);
 }
-.page-loader-progress span {
+.loader-track span {
   position: absolute;
   inset: 0 auto 0 0;
-  width: 42%;
+  width: 36%;
   background: #ed3038;
-  animation: loader-progress 1.35s ease-in-out infinite;
+  animation: loader-track-run 2.2s cubic-bezier(.4,0,.2,1) infinite;
 }
-.page-loader-content p {
-  margin: 15px 0 0;
-  color: rgba(255,255,255,.82);
-  font-size: 10px;
+.loader-caption {
+  margin: 13px 0 0;
+  color: #777b84;
+  font-size: 8px;
   font-weight: 600;
   letter-spacing: .2em;
-  text-align: center;
 }
-@keyframes loader-logo-in {
-  from { opacity: 0; transform: translateY(8px) scale(.96); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+.loader-corner {
+  position: absolute;
+  z-index: 1;
+  bottom: 43px;
+  color: rgba(23,40,79,.55);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: .16em;
 }
-@keyframes loader-progress {
+.loader-corner--left { left: 43px; }
+.loader-corner--right { right: 43px; }
+@keyframes loader-composition-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes loader-track-run {
   from { transform: translateX(-110%); }
-  to { transform: translateX(250%); }
+  to { transform: translateX(290%); }
+}
+@media (max-width: 560px) {
+  .page-loader-premium::before { inset: 12px; }
+  .loader-wordmark { font-size: 31px; }
+  .loader-corner { bottom: 28px; font-size: 7px; }
+  .loader-corner--left { left: 24px; }
+  .loader-corner--right { right: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .page-loader, .page-loader-logo, .page-loader-progress span { animation: none; transition: none; }
-  .page-loader-progress span { width: 100%; }
+  .page-loader-premium { transition: none; }
+  .loader-composition, .loader-track span { animation: none; }
+  .loader-track span { width: 100%; }
 }
