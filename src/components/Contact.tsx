@@ -34,13 +34,32 @@ function Field({
 }
 
 export function Contact() {
-  const [submitted, setSubmitted] = useState(false);
-
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (event.currentTarget.checkValidity()) {
-      setSubmitted(true);
-    }
+    const form = event.currentTarget;
+    if (!form.reportValidity()) return;
+
+    const values = new FormData(form);
+    const message = [
+      "NEW WEBSITE INQUIRY — CP INTERIOR",
+      "",
+      "Customer Details",
+      "Name: " + (values.get("name") || "-"),
+      "Company: " + (values.get("company") || "-"),
+      "Phone / WhatsApp: " + (values.get("phone") || "-"),
+      "Email: " + (values.get("email") || "-"),
+      "",
+      "Project Details",
+      "Service Required: " + (values.get("service") || "-"),
+      "Project Location: " + (values.get("location") || "-"),
+      "Description: " + (values.get("details") || "-"),
+      "",
+      "Submitted through CP INTERIOR Website",
+    ].join("\n");
+
+    // Reuse the WhatsApp number already configured for the floating contact button.
+    const whatsappUrl = "https://wa.me/923214312996?text=" + encodeURIComponent(message);
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -75,21 +94,7 @@ export function Contact() {
         </div>
       </div>
       <form className="quote-form" onSubmit={handleSubmit}>
-        {submitted ? (
-          <div className="success-state">
-            <i>
-              <Icon name="check" size={28} />
-            </i>
-            <h3>Thank you for your inquiry.</h3>
-            <p>
-              Your information has been captured in this prototype. Connect a form backend before using it for live submissions.
-            </p>
-            <Button onClick={() => setSubmitted(false)}>
-              Send another inquiry
-            </Button>
-          </div>
-        ) : (
-          <>
+        <>
             <div className="form-grid">
               <Field
                 label="Full Name"
@@ -151,7 +156,6 @@ export function Contact() {
               Send Inquiry <Icon name="arrow" size={16} />
             </Button>
           </>
-        )}
       </form>
       <div className="contact-photo" />
     </section>
