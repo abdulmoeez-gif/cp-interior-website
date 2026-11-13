@@ -537,3 +537,33 @@ blockquote cite span { color: var(--muted); font-weight: 400; }
   .loader-composition, .loader-track span { animation: none; }
   .loader-track span { width: 100%; }
 }
+
+
+/* Smooth editorial wipe between testimonial slides */
+.testimonial-stage {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+.testimonial-card--wipe {
+  animation: testimonial-wipe-in .72s cubic-bezier(.22,.72,.18,1) both;
+  will-change: clip-path, opacity, transform;
+}
+@keyframes testimonial-wipe-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: .45;
+    transform: translateX(14px);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-card--wipe {
+    animation: none;
+    will-change: auto;
+  }
+}
