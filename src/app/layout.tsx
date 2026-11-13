@@ -32,10 +32,13 @@ export const metadata: Metadata = {
     "Lahore Interior",
   ],
   authors: [{ name: "Creative Production Interior" }],
-  icons: {
-    icon: "/assets/logo-white-bg.png",
-    apple: "/assets/logo-white-bg.png",
-  },
+icons: {
+  icon: [
+    { url: "/assets/fav.png", sizes: "32x32", type: "image/png" },
+    { url: "/assets/fav.png", sizes: "48x48", type: "image/png" },
+  ],
+  apple: "/assets/fav.png",
+},
   openGraph: {
     title: "Creative Production Interior | CP Interior",
     description:
