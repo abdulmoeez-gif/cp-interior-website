@@ -123,7 +123,8 @@ export const projects: Project[] = [
   },
 ];
 
-// Add any number of image/video slides here; the carousel reads this list dynamically.\nexport const filters = [
+// Add any number of image/video slides here; the carousel reads this list dynamically.
+export const filters = [
   "All Projects",
   "Exhibition Stalls",
   "Mall Activations",
